@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Siddhant Chandorkar — AI/ML Engineer & Data Scientist</title>
+<meta name="description" content="AI/ML Engineer with 7+ production-deployed systems. Computer Vision, NLP, LLMs, RAG, Agentic AI, MLOps. Open to AI Engineer, ML Engineer, Data Scientist roles." />
+<meta name="keywords" content="AI Engineer, ML Engineer, Data Scientist, LLM, RAG, PyTorch, TensorFlow, LangChain, Computer Vision, NLP, Generative AI, MLOps, FastAPI, Docker, Streamlit, Groq, HuggingFace" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --glass-bg: rgba(255,255,255,0.01); }
+  html { scroll-behavior: smooth; font-size: 20px; }
+  @media(max-width:640px){ html { font-size: 18.5px; } }
+  body { background: #000; color: #fff; font-family: 'Instrument Serif', serif; overflow-x: hidden; }
+
+  /* ── LIQUID GLASS ── */
+  .liquid-glass {
+    background: rgba(255,255,255,0.01);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,rgba(255,255,255,0.45)0%,rgba(255,255,255,0.15)20%,rgba(255,255,255,0)40%,rgba(255,255,255,0)60%,rgba(255,255,255,0.15)80%,rgba(255,255,255,0.45)100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ── HERO ── */
+  #hero { min-height: 100svh; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+  #hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; opacity: 0; z-index: 0; }
+
+  /* Navbar */
+  .navbar-wrap { position: relative; z-index: 20; padding: 24px; }
+  .navbar { max-width: 72rem; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; border-radius: 9999px; }
+  .navbar-left { display: flex; align-items: center; gap: 10px; }
+  .navbar-left svg { width: 26px; height: 26px; color: #fff; }
+  .navbar-brand { font-size: 1.2rem; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
+  .navbar-links { display: none; gap: 32px; margin-left: 32px; }
+  @media(min-width:768px){ .navbar-links { display: flex; } }
+  .navbar-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 500; transition: color 0.2s; font-family: 'Instrument Serif',serif; }
+  .navbar-links a:hover { color: #fff; }
+  .navbar-right { display: flex; align-items: center; gap: 12px; }
+  .nav-signup { background: none; border: none; color: #fff; font-size: 1rem; font-weight: 500; cursor: pointer; font-family: 'Instrument Serif',serif; }
+  .nav-login { padding: 10px 28px; border-radius: 9999px; color: #fff; font-size: 1rem; font-weight: 500; cursor: pointer; border: none; font-family: 'Instrument Serif',serif; }
+
+  /* Hero content */
+  .hero-content { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; text-align: center; transform: translateY(-20%); }
+  .hero-role-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 9999px; color: rgba(255,255,255,0.7); font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 24px; }
+  .hero-role-badge span { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+  .hero-heading { font-size: clamp(2.8rem, 9vw, 7rem); color: #fff; letter-spacing: -0.04em; font-family: 'Instrument Serif',serif; font-weight: 400; line-height: 1; margin-bottom: 28px; }
+  .hero-heading em { font-style: italic; }
+  .hero-tagline { color: rgba(255,255,255,0.68); font-size: clamp(1.08rem, 2vw, 1.42rem); margin-bottom: 36px; font-family: 'Instrument Serif',serif; letter-spacing: -0.01em; }
+  .hero-input-wrap { max-width: 40rem; width: 100%; padding: 10px 10px 10px 28px; border-radius: 9999px; display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .hero-input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 1rem; font-family: 'Instrument Serif',serif; min-width: 0; }
+  .hero-input::placeholder { color: rgba(255,255,255,0.4); }
+  .hero-submit { background: #fff; border: none; border-radius: 9999px; padding: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hero-submit svg { width: 20px; height: 20px; color: #000; }
+  .hero-subtitle { color: rgba(255,255,255,0.78); font-size: 1.12rem; line-height: 1.72; max-width: 43rem; padding: 0 16px; margin-bottom: 28px; font-family: 'Instrument Serif',serif; }
+  .hero-cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .hero-manifesto { padding: 14px 36px; border-radius: 9999px; color: #fff; font-size: 1.08rem; font-weight: 500; cursor: pointer; border: none; transition: background 0.2s; font-family: 'Instrument Serif',serif; }
+  .hero-manifesto:hover { background: rgba(255,255,255,0.07); }
+  .hero-metrics { display: flex; gap: 32px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+  .hero-metric { text-align: center; }
+  .hero-metric-num { font-size: 2.2rem; color: #fff; letter-spacing: -0.03em; font-family: 'Instrument Serif',serif; line-height: 1; }
+  .hero-metric-label { font-size: 0.78rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; font-family: 'Instrument Serif',serif; }
+
+  /* Social */
+  .hero-social { position: relative; z-index: 10; display: flex; justify-content: center; gap: 16px; padding-bottom: 48px; }
+  .social-btn { padding: 16px; border-radius: 9999px; border: none; cursor: pointer; color: rgba(255,255,255,0.8); transition: color 0.2s, background 0.2s; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+  .social-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .social-btn svg { width: 22px; height: 22px; }
+
+  /* ── ABOUT ── */
+  #about { background: #000; padding-top: 8rem; padding-bottom: 2.5rem; padding-left: 24px; padding-right: 24px; overflow: hidden; position: relative; }
+  @media(min-width:768px){ #about { padding-top: 11rem; padding-bottom: 3.5rem; } }
+  #about::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at top,rgba(255,255,255,0.03)0%,transparent 70%); pointer-events:none; }
+  .about-inner { max-width: 72rem; margin: 0 auto; }
+  .about-label { color: rgba(255,255,255,0.4); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 24px; opacity:0; transform:translateY(20px); transition:opacity 0.6s,transform 0.6s; font-family:'Instrument Serif',serif; }
+  .about-label.visible { opacity:1; transform:translateY(0); }
+  .about-heading { font-size: clamp(2rem, 5.5vw, 4rem); color:#fff; line-height:1.1; letter-spacing:-0.03em; font-family:'Instrument Serif',serif; font-weight:400; opacity:0; transform:translateY(40px); transition:opacity 0.8s 0.1s,transform 0.8s 0.1s; margin-bottom:48px; }
+  .about-heading.visible { opacity:1; transform:translateY(0); }
+  .about-heading span { color:rgba(255,255,255,0.6); font-style:italic; }
+  .about-body { display:grid; grid-template-columns:1fr; gap:32px; opacity:0; transform:translateY(30px); transition:opacity 0.8s 0.2s,transform 0.8s 0.2s; }
+  @media(min-width:768px){ .about-body { grid-template-columns:1.2fr 1fr; } }
+  .about-body.visible { opacity:1; transform:translateY(0); }
+  .about-text p { color:rgba(255,255,255,0.73); font-size:1.16rem; line-height:1.8; font-family:'Instrument Serif',serif; margin-bottom:18px; }
+  .about-text p strong { color:#fff; font-weight:400; }
+  .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .stat-box { padding:24px; border-radius:1.25rem; }
+  .stat-box-num { font-size:2.5rem; color:#fff; letter-spacing:-0.04em; font-family:'Instrument Serif',serif; line-height:1; }
+  .stat-box-label { font-size:0.8rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.1em; margin-top:6px; font-family:'Instrument Serif',serif; }
+
+  /* ── VALUE PROP STRIP ── */
+  #value-prop { background:#000; padding:4rem 24px; }
+  .vp-inner { max-width:72rem; margin:0 auto; }
+  .vp-strip { display:grid; grid-template-columns:1fr; gap:16px; }
+  @media(min-width:640px){ .vp-strip { grid-template-columns:repeat(2,1fr); } }
+  @media(min-width:1024px){ .vp-strip { grid-template-columns:repeat(4,1fr); } }
+  .vp-card { padding:28px 24px; border-radius:1.25rem; opacity:0; transform:translateY(30px); transition:opacity 0.6s,transform 0.6s; }
+  .vp-card.visible { opacity:1; transform:translateY(0); }
+  .vp-icon { font-size:1.6rem; margin-bottom:14px; }
+  .vp-title { color:#fff; font-size:1.1rem; letter-spacing:-0.01em; font-family:'Instrument Serif',serif; margin-bottom:8px; }
+  .vp-desc { color:rgba(255,255,255,0.56); font-size:1rem; line-height:1.62; font-family:'Instrument Serif',serif; }
+
+  /* ── FEATURED VIDEO ── */
+  #featured { background:#000; padding:24px 24px 5rem; overflow:hidden; }
+  @media(min-width:768px){ #featured { padding-top:40px; padding-bottom:8rem; } }
+  .featured-inner { max-width:72rem; margin:0 auto; }
+  .featured-video-wrap { border-radius:1.5rem; overflow:hidden; position:relative; aspect-ratio:16/9; opacity:0; transform:translateY(60px); transition:opacity 0.9s,transform 0.9s; }
+  .featured-video-wrap.visible { opacity:1; transform:translateY(0); }
+  .featured-video-wrap video { width:100%; height:100%; object-fit:cover; display:block; }
+  .featured-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.6),transparent,transparent); }
+  .featured-bottom { position:absolute; bottom:0; left:0; right:0; padding:24px; display:flex; flex-direction:column; gap:16px; align-items:flex-start; }
+  @media(min-width:768px){ .featured-bottom { flex-direction:row; align-items:flex-end; justify-content:space-between; padding:40px; } }
+  .featured-card { padding:24px; border-radius:1rem; max-width:30rem; }
+  @media(min-width:768px){ .featured-card { padding:32px; } }
+  .featured-card-label { color:rgba(255,255,255,0.5); font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:12px; font-family:'Instrument Serif',serif; }
+  .featured-card-body { color:#fff; font-size:1rem; line-height:1.7; font-family:'Instrument Serif',serif; }
+  @media(min-width:768px){ .featured-card-body { font-size:1.1rem; } }
+  .featured-explore { padding:14px 36px; border-radius:9999px; color:#fff; font-size:1rem; font-weight:500; cursor:pointer; border:none; transition:transform 0.2s; font-family:'Instrument Serif',serif; white-space:nowrap; flex-shrink:0; }
+  .featured-explore:hover { transform:scale(1.05); }
+  .featured-explore:active { transform:scale(0.95); }
+
+  /* ── PHILOSOPHY ── */
+  #philosophy { background:#000; padding:7rem 24px; overflow:hidden; }
+  @media(min-width:768px){ #philosophy { padding:10rem 24px; } }
+  .philosophy-inner { max-width:72rem; margin:0 auto; }
+  .philosophy-heading { font-size:clamp(2.5rem,7vw,5rem); color:#fff; letter-spacing:-0.04em; margin-bottom:4rem; font-family:'Instrument Serif',serif; font-weight:400; opacity:0; transform:translateY(40px); transition:opacity 0.8s,transform 0.8s; }
+  @media(min-width:768px){ .philosophy-heading { margin-bottom:6rem; } }
+  .philosophy-heading.visible { opacity:1; transform:translateY(0); }
+  .philosophy-heading em { font-style:italic; color:rgba(255,255,255,0.4); }
+  .philosophy-grid { display:grid; grid-template-columns:1fr; gap:32px; }
+  @media(min-width:768px){ .philosophy-grid { grid-template-columns:1fr 1fr; gap:48px; } }
+  .philosophy-video-wrap { border-radius:1.5rem; overflow:hidden; aspect-ratio:4/3; opacity:0; transform:translateX(-40px); transition:opacity 0.8s 0.1s,transform 0.8s 0.1s; }
+  .philosophy-video-wrap.visible { opacity:1; transform:translateX(0); }
+  .philosophy-video-wrap video { width:100%; height:100%; object-fit:cover; }
+  .philosophy-text { display:flex; flex-direction:column; justify-content:center; gap:32px; opacity:0; transform:translateX(40px); transition:opacity 0.8s 0.2s,transform 0.8s 0.2s; }
+  .philosophy-text.visible { opacity:1; transform:translateX(0); }
+  .philosophy-block { display:flex; flex-direction:column; gap:14px; }
+  .philosophy-block-label { color:rgba(255,255,255,0.4); font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; font-family:'Instrument Serif',serif; }
+  .philosophy-block-body { color:rgba(255,255,255,0.7); font-size:1.05rem; line-height:1.75; font-family:'Instrument Serif',serif; }
+  @media(min-width:768px){ .philosophy-block-body { font-size:1.15rem; } }
+  .philosophy-divider { width:100%; height:1px; background:rgba(255,255,255,0.1); }
+
+  /* ── PROJECTS ── */
+  #projects { background:#000; padding:7rem 24px; overflow:hidden; position:relative; }
+  @media(min-width:768px){ #projects { padding:10rem 24px; } }
+  #projects::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center,rgba(255,255,255,0.02)0%,transparent 60%); pointer-events:none; }
+  .projects-inner { max-width:72rem; margin:0 auto; position:relative; z-index:1; }
+  .projects-header { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:3rem; opacity:0; transform:translateY(30px); transition:opacity 0.7s,transform 0.7s; }
+  .projects-header.visible { opacity:1; transform:translateY(0); }
+  .projects-title { font-size:clamp(1.8rem,4vw,3.2rem); color:#fff; letter-spacing:-0.03em; font-family:'Instrument Serif',serif; font-weight:400; }
+  .projects-header-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:flex-start; }
+  .projects-label { color:rgba(255,255,255,0.45); font-size:1.05rem; font-family:'Instrument Serif',serif; }
+  .live-projects-btn { display:inline-flex; align-items:center; gap:9px; padding:12px 24px; border-radius:9999px; color:#fff; text-decoration:none; font-size:1rem; font-family:'Instrument Serif',serif; transition:background 0.2s,transform 0.2s; white-space:nowrap; }
+  .live-projects-btn:hover { background:rgba(255,255,255,0.08); transform:translateY(-1px); }
+  .live-projects-btn .live-dot { width:7px; height:7px; border-radius:50%; background:#4ade80; animation:pulse 2s infinite; flex-shrink:0; }
+  .projects-grid { display:grid; grid-template-columns:1fr; gap:24px; }
+  @media(min-width:768px){ .projects-grid { grid-template-columns:1fr 1fr; gap:32px; } }
+
+  .project-card { border-radius:1.5rem; overflow:hidden; opacity:0; transform:translateY(50px); transition:opacity 0.8s,transform 0.8s; }
+  .project-card.visible { opacity:1; transform:translateY(0); }
+  .project-card:nth-child(2){ transition-delay:0.15s; }
+  .project-card:nth-child(3){ transition-delay:0.3s; }
+  .project-card:nth-child(4){ transition-delay:0.45s; }
+  .project-card:nth-child(5){ transition-delay:0.6s; }
+  .project-card:nth-child(6){ transition-delay:0.75s; }
+  .project-video-wrap { aspect-ratio:16/9; overflow:hidden; position:relative; }
+  .project-video-wrap video { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.7s; }
+  .project-card:hover .project-video-wrap video { transform:scale(1.05); }
+  .project-video-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.4),transparent); }
+
+  .project-body { padding:28px; }
+  @media(min-width:768px){ .project-body { padding:36px; } }
+  .project-meta { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; gap:12px; }
+  .project-tag { color:rgba(255,255,255,0.4); font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; font-family:'Instrument Serif',serif; }
+  .project-arrow { width:38px; height:38px; border-radius:9999px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .project-arrow svg { width:17px; height:17px; color:#fff; }
+  .project-name { font-size:1.48rem; color:#fff; letter-spacing:-0.02em; margin-bottom:12px; font-family:'Instrument Serif',serif; font-weight:400; }
+  @media(min-width:768px){ .project-name { font-size:1.78rem; } }
+  .project-desc { color:rgba(255,255,255,0.58); font-size:1.06rem; line-height:1.75; font-family:'Instrument Serif',serif; margin-bottom:20px; }
+
+  /* Live Demo Button */
+  .project-demo-btn { display:inline-flex; align-items:center; gap:8px; padding:11px 24px; border-radius:9999px; background:rgba(255,255,255,0.08); color:#fff; font-size:0.98rem; text-decoration:none; font-family:'Instrument Serif',serif; transition:background 0.2s,transform 0.2s; border:none; cursor:pointer; }
+  .project-demo-btn:hover { background:rgba(255,255,255,0.14); transform:translateY(-1px); }
+  .project-demo-btn svg { width:15px; height:15px; }
+  .project-demo-btn .live-dot { width:7px; height:7px; border-radius:50%; background:#4ade80; animation:pulse 2s infinite; flex-shrink:0; }
+  .project-btns { display:flex; gap:10px; flex-wrap:wrap; }
+  .project-github-btn { display:inline-flex; align-items:center; gap:8px; padding:11px 24px; border-radius:9999px; background:transparent; color:rgba(255,255,255,0.55); font-size:0.98rem; text-decoration:none; font-family:'Instrument Serif',serif; transition:color 0.2s; }
+  .project-github-btn:hover { color:#fff; }
+  .project-github-btn svg { width:15px; height:15px; }
+
+  /* ── SKILLS ── */
+  #skills { background:#000; padding:7rem 24px; overflow:hidden; }
+  .skills-inner { max-width:72rem; margin:0 auto; }
+  .skills-header { margin-bottom:4rem; opacity:0; transform:translateY(30px); transition:opacity 0.7s,transform 0.7s; }
+  .skills-header.visible { opacity:1; transform:translateY(0); }
+  .skills-section-label { color:rgba(255,255,255,0.4); font-size:0.85rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:16px; font-family:'Instrument Serif',serif; }
+  .skills-title { font-size:clamp(1.8rem,4vw,3.2rem); color:#fff; letter-spacing:-0.03em; font-family:'Instrument Serif',serif; font-weight:400; }
+  .skills-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+  @media(min-width:640px){ .skills-grid { grid-template-columns:1fr 1fr; } }
+  @media(min-width:1024px){ .skills-grid { grid-template-columns:1fr 1fr 1fr; } }
+  .skill-card { padding:30px; border-radius:1.5rem; opacity:0; transform:translateY(40px); transition:opacity 0.7s,transform 0.7s; }
+  .skill-card.visible { opacity:1; transform:translateY(0); }
+  .skill-card-icon { font-size:1.8rem; margin-bottom:16px; }
+  .skill-card-category { color:rgba(255,255,255,0.4); font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:8px; font-family:'Instrument Serif',serif; }
+  .skill-card-name { color:#fff; font-size:1.15rem; margin-bottom:14px; font-family:'Instrument Serif',serif; font-weight:400; letter-spacing:-0.01em; }
+  .skill-tags { display:flex; flex-wrap:wrap; gap:7px; }
+  .skill-tag { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.6); font-size:0.8rem; padding:5px 12px; border-radius:9999px; font-family:'Instrument Serif',serif; }
+
+  /* ── METRICS DASHBOARD ── */
+  #metrics { background:#000; padding:5rem 24px; overflow:hidden; }
+  .metrics-inner { max-width:72rem; margin:0 auto; }
+  .metrics-header { margin-bottom:3rem; opacity:0; transform:translateY(30px); transition:opacity 0.7s,transform 0.7s; }
+  .metrics-header.visible { opacity:1; transform:translateY(0); }
+  .metrics-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  @media(min-width:768px){ .metrics-grid { grid-template-columns:repeat(4,1fr); } }
+  .metric-card { padding:32px 24px; border-radius:1.5rem; text-align:center; opacity:0; transform:translateY(30px); transition:opacity 0.6s,transform 0.6s; }
+  .metric-card.visible { opacity:1; transform:translateY(0); }
+  .metric-num { font-size:2.8rem; color:#fff; letter-spacing:-0.04em; font-family:'Instrument Serif',serif; line-height:1; }
+  .metric-unit { font-size:1.2rem; color:rgba(255,255,255,0.5); }
+  .metric-label { font-size:0.82rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.1em; margin-top:10px; font-family:'Instrument Serif',serif; }
+  .metric-sub { font-size:0.78rem; color:rgba(255,255,255,0.25); margin-top:4px; font-family:'Instrument Serif',serif; }
+
+  /* ── EDUCATION & CERTS ── */
+  #education { background:#000; padding:7rem 24px; overflow:hidden; }
+  .education-inner { max-width:72rem; margin:0 auto; }
+  .education-grid { display:grid; grid-template-columns:1fr; gap:24px; }
+  @media(min-width:768px){ .education-grid { grid-template-columns:1fr 1fr; gap:32px; } }
+  .edu-card { padding:36px; border-radius:1.5rem; opacity:0; transform:translateY(40px); transition:opacity 0.8s,transform 0.8s; }
+  .edu-card.visible { opacity:1; transform:translateY(0); }
+  .edu-card:nth-child(2){ transition-delay:0.15s; }
+  .edu-tag { color:rgba(255,255,255,0.4); font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:16px; font-family:'Instrument Serif',serif; }
+  .edu-title { font-size:1.3rem; color:#fff; letter-spacing:-0.02em; margin-bottom:10px; font-family:'Instrument Serif',serif; font-weight:400; }
+  .edu-sub { color:rgba(255,255,255,0.5); font-size:1rem; line-height:1.7; font-family:'Instrument Serif',serif; margin-bottom:16px; }
+  .edu-badge { display:inline-block; background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.7); font-size:0.85rem; padding:6px 18px; border-radius:9999px; font-family:'Instrument Serif',serif; margin-top:8px; }
+  .cert-list { list-style:none; display:flex; flex-direction:column; gap:18px; }
+  .cert-item { display:flex; align-items:flex-start; gap:12px; }
+  .cert-dot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.3); flex-shrink:0; margin-top:8px; }
+  .cert-text { color:rgba(255,255,255,0.6); font-size:1rem; line-height:1.55; font-family:'Instrument Serif',serif; }
+  .cert-text strong { color:rgba(255,255,255,0.9); font-weight:400; }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background:#000; padding:7rem 24px 10rem; overflow:hidden; position:relative; }
+  #achievements::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at bottom,rgba(255,255,255,0.03)0%,transparent 70%); pointer-events:none; }
+  .achievements-inner { max-width:72rem; margin:0 auto; position:relative; z-index:1; }
+  .achievements-heading { font-size:clamp(2rem,5vw,3.8rem); color:#fff; letter-spacing:-0.04em; margin-bottom:4rem; font-family:'Instrument Serif',serif; font-weight:400; opacity:0; transform:translateY(40px); transition:opacity 0.8s,transform 0.8s; }
+  .achievements-heading.visible { opacity:1; transform:translateY(0); }
+  .achievements-heading em { font-style:italic; color:rgba(255,255,255,0.4); }
+  .achievements-list { display:flex; flex-direction:column; }
+  .achievement-item { display:flex; gap:32px; align-items:flex-start; padding:32px 0; border-top:1px solid rgba(255,255,255,0.07); opacity:0; transform:translateX(-20px); transition:opacity 0.6s,transform 0.6s; }
+  .achievement-item.visible { opacity:1; transform:translateX(0); }
+  .achievement-item:last-child { border-bottom:1px solid rgba(255,255,255,0.07); }
+  .achievement-num { color:rgba(255,255,255,0.15); font-size:1rem; font-family:'Instrument Serif',serif; min-width:36px; padding-top:3px; }
+  .achievement-text { color:rgba(255,255,255,0.7); font-size:1.05rem; line-height:1.7; font-family:'Instrument Serif',serif; }
+  @media(min-width:768px){ .achievement-text { font-size:1.15rem; } }
+  .achievement-text strong { color:#fff; font-weight:400; }
+
+  /* ── CONTACT ── */
+  #contact { background:#000; padding:0 24px 48px; }
+  .contact-inner { max-width:72rem; margin:0 auto; }
+  .contact-pill { padding:56px 40px; border-radius:2rem; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:24px; }
+  .contact-label { color:rgba(255,255,255,0.4); font-size:0.85rem; letter-spacing:0.15em; text-transform:uppercase; font-family:'Instrument Serif',serif; }
+  .contact-heading { font-size:clamp(2rem,5vw,3.8rem); color:#fff; letter-spacing:-0.03em; font-family:'Instrument Serif',serif; font-weight:400; line-height:1.1; }
+  .contact-heading em { font-style:italic; color:rgba(255,255,255,0.6); }
+  .contact-tagline { color:rgba(255,255,255,0.5); font-size:1rem; font-family:'Instrument Serif',serif; max-width:28rem; line-height:1.6; }
+  .contact-links { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:8px; }
+  .contact-link { padding:12px 28px; border-radius:9999px; color:#fff; font-size:1rem; text-decoration:none; transition:background 0.2s; font-family:'Instrument Serif',serif; display:flex; align-items:center; gap:10px; }
+  .contact-link:hover { background:rgba(255,255,255,0.06); }
+  .contact-link svg { width:17px; height:17px; }
+  .footer-bar { text-align:center; padding:32px 0 0; color:rgba(255,255,255,0.2); font-size:0.85rem; font-family:'Instrument Serif',serif; }
+
+  /* ── OBSERVE ── */
+  .observe { will-change:opacity,transform; }
+</style>
+</head>
+<body>
+
+<!-- ════════════ HERO ════════════ -->
+<section id="hero">
+  <video id="hero-video"
+    src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_074625_a81f018a-956b-43fb-9aee-4d1508e30e6a.mp4"
+    muted autoplay playsinline preload="auto"></video>
+
+  <div class="navbar-wrap">
+    <nav class="navbar liquid-glass">
+      <div class="navbar-left">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="navbar-brand">Siddhant Chandorkar</span>
+        <div class="navbar-links">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="navbar-right">
+        <button class="nav-signup" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+        <button class="nav-login liquid-glass" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Work</button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-role-badge liquid-glass">
+      <span></span>
+      Available for AI/ML Roles — Mumbai / Pune / Remote
+    </div>
+    <h1 class="hero-heading">Build it, then <em>ship it.</em></h1>
+    <p class="hero-tagline">AI/ML Engineer · Data Scientist · LLM & RAG Systems · MLOps</p>
+    <div class="hero-input-wrap liquid-glass">
+      <input class="hero-input" type="text" placeholder="siddhantchandorkar752@gmail.com" readonly />
+      <button class="hero-submit" onclick="window.location.href='mailto:siddhantchandorkar752@gmail.com'">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+      </button>
+    </div>
+    <p class="hero-subtitle">
+      7+ production-deployed AI systems across Computer Vision, NLP, Generative AI, Agentic AI, and MLOps — architected, built, and shipped solo from raw data to live public demos.
+    </p>
+    <div class="hero-cta-row">
+      <button class="hero-manifesto liquid-glass" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Read the manifesto →</button>
+      <button class="hero-manifesto liquid-glass" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View live projects →</button>
+      <a href="https://github.com/siddhantchandorkar752-ai" target="_blank" class="hero-manifesto liquid-glass" style="text-decoration:none;">GitHub →</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="hero-metric"><div class="hero-metric-num">7<span style="color:rgba(255,255,255,0.4);font-size:1.4rem">+</span></div><div class="hero-metric-label">Production Apps</div></div>
+      <div class="hero-metric"><div class="hero-metric-num">5</div><div class="hero-metric-label">AI Domains</div></div>
+      <div class="hero-metric"><div class="hero-metric-num">&lt;3<span style="color:rgba(255,255,255,0.4);font-size:1.4rem">s</span></div><div class="hero-metric-label">Inference Latency</div></div>
+      <div class="hero-metric"><div class="hero-metric-num">0</div><div class="hero-metric-label">Setup Required</div></div>
+    </div>
+  </div>
+
+  <div class="hero-social">
+    <a href="https://github.com/siddhantchandorkar752-ai" target="_blank" class="social-btn liquid-glass" aria-label="GitHub">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/siddhant-chandorkar-752-ai" target="_blank" class="social-btn liquid-glass" aria-label="LinkedIn">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="mailto:siddhantchandorkar752@gmail.com" class="social-btn liquid-glass" aria-label="Email">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ════════════ ABOUT ════════════ -->
+<section id="about">
+  <div class="about-inner">
+    <p class="about-label observe">About Me</p>
+    <h2 class="about-heading observe">
+      Architecting <span>intelligence</span> for<br/>
+      systems that <span>sense, decide,</span> and <span>act.</span>
+    </h2>
+    <div class="about-body observe">
+      <div class="about-text">
+        <p>I'm <strong>Siddhant Chandorkar</strong>, an AI/ML Engineer and Data Scientist based in Mumbai/Pune, Maharashtra. I build production-grade AI systems end-to-end: problem framing, dataset design, modelling, evaluation, API layers, UI, Docker packaging, and cloud deployment.</p>
+        <p>My strongest edge is range with execution. I've independently shipped <strong>7+ live AI applications</strong> across Computer Vision, NLP, Generative AI, Agentic AI, and MLOps. Recruiters can click into running demos immediately instead of reading claims that never leave a notebook.</p>
+        <p>I am strongest where research and product meet: EfficientNet-B4 + Transformer fusion for deepfake forensics, multi-model NLP risk scoring for mental health intelligence, Tavily + LLaMA 3.3 RAG for hallucination detection, and PSI/KS drift monitoring for deployed ML systems.</p>
+        <p>I care about the engineering after the model too: latency, explainability, failure modes, monitoring, modular code, and interfaces that let non-technical users trust the output. The goal is not just model accuracy. The goal is a system a hiring manager can test, question, and believe.</p>
+        <p>Currently pursuing B.Sc in Statistics, Mathematics & Computer Science (2023–2026) while targeting <strong>AI Engineer, ML Engineer, Data Scientist, and Applied AI Developer</strong> roles where fast production delivery matters.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-box liquid-glass">
+          <div class="stat-box-num">7+</div>
+          <div class="stat-box-label">Live Production Apps</div>
+        </div>
+        <div class="stat-box liquid-glass">
+          <div class="stat-box-num">5</div>
+          <div class="stat-box-label">AI Domains Shipped</div>
+        </div>
+        <div class="stat-box liquid-glass">
+          <div class="stat-box-num">0</div>
+          <div class="stat-box-label">Setup Required</div>
+        </div>
+        <div class="stat-box liquid-glass">
+          <div class="stat-box-num">ROC<span style="font-size:1.2rem">.92</span></div>
+          <div class="stat-box-label">Best Model Score</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ VALUE PROP ════════════ -->
+<section id="value-prop">
+  <div class="vp-inner">
+    <div class="vp-strip">
+      <div class="vp-card liquid-glass observe">
+        <div class="vp-icon">⚡</div>
+        <p class="vp-title">Production Velocity</p>
+        <p class="vp-desc">Sub-second inference. Docker-containerised. Deployed to cloud with live demos anyone can access instantly — no API keys, no installs.</p>
+      </div>
+      <div class="vp-card liquid-glass observe">
+        <div class="vp-icon">🔬</div>
+        <p class="vp-title">Research-Grade Depth</p>
+        <p class="vp-desc">EfficientNet-B4 + Transformer fusion, GradCAM explainability, PERCLOS fatigue detection, multi-model NLP ensembles — implemented solo.</p>
+      </div>
+      <div class="vp-card liquid-glass observe">
+        <div class="vp-icon">🏗️</div>
+        <p class="vp-title">Full-Stack AI</p>
+        <p class="vp-desc">Data pipelines → model training → FastAPI backends → Streamlit/Gradio UIs → Docker → cloud. Owns the entire lifecycle independently.</p>
+      </div>
+      <div class="vp-card liquid-glass observe">
+        <div class="vp-icon">📊</div>
+        <p class="vp-title">MLOps Maturity</p>
+        <p class="vp-desc">PSI/KS drift detection, automated alerting, 7-endpoint REST APIs, real-time Plotly dashboards — typically a team effort, built solo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FEATURED VIDEO ════════════ -->
+<section id="featured">
+  <div class="featured-inner">
+    <div class="featured-video-wrap observe">
+      <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260402_054547_9875cfc5-155a-4229-8ec8-b7ba7125cbf8.mp4"
+        muted autoplay loop playsinline preload="auto"></video>
+      <div class="featured-overlay"></div>
+      <div class="featured-bottom">
+        <div class="featured-card liquid-glass">
+          <p class="featured-card-label">Engineering Philosophy</p>
+          <p class="featured-card-body">
+            AI without deployment is just research. Every system I build is production-ready from day one — containerised, monitored, and publicly live. I obsess over the full stack so recruiters, hiring managers, and founders can see real running systems, not slides.
+          </p>
+        </div>
+        <button class="featured-explore liquid-glass" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+          See live projects →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PHILOSOPHY ════════════ -->
+<section id="philosophy">
+  <div class="philosophy-inner">
+    <h2 class="philosophy-heading observe">Precision <em>×</em> Velocity</h2>
+    <div class="philosophy-grid">
+      <div class="philosophy-video-wrap observe">
+        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4"
+          muted autoplay loop playsinline preload="auto"></video>
+      </div>
+      <div class="philosophy-text observe">
+        <div class="philosophy-block">
+          <p class="philosophy-block-label">Engineering Philosophy</p>
+          <p class="philosophy-block-body">Every meaningful system begins at the intersection of disciplined engineering and bold architectural choices. I work at that crossroads — translating ML research into containerised, deployable systems that serve real users with sub-second latency, accessible to anyone, anywhere, instantly.</p>
+        </div>
+        <div class="philosophy-divider"></div>
+        <div class="philosophy-block">
+          <p class="philosophy-block-label">Solo × Full-Stack × Production</p>
+          <p class="philosophy-block-body">Shipping 7 production AI apps solo means owning everything: data pipelines, model architecture, explainability layers, FastAPI backends, Docker containers, UIs, and cloud deployment. The best systems emerge when curiosity meets conviction and there's no one to hand it off to.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PROJECTS ════════════ -->
+<section id="projects">
+  <div class="projects-inner">
+    <div class="projects-header observe">
+      <h2 class="projects-title">What I've built</h2>
+      <div class="projects-header-actions">
+        <span class="projects-label">6 Featured Systems · 5 Verified Live Demos</span>
+        <a href="https://huggingface.co/siddhantchandorkar" target="_blank" class="live-projects-btn liquid-glass">
+          <span class="live-dot"></span>
+          Hosted AI apps
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:15px;height:15px"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- FAKEWATCH -->
+      <div class="project-card liquid-glass observe">
+        <div class="project-video-wrap">
+          <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" muted autoplay loop playsinline preload="auto"></video>
+          <div class="project-video-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-tag">Computer Vision · 2024–2025</span>
+            <div class="project-arrow liquid-glass">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </div>
+          </div>
+          <h3 class="project-name">FAKEWATCH — Deepfake Forensics</h3>
+          <p class="project-desc">EfficientNet-B4 + 8-head Transformer dual-stream pipeline. GradCAM pixel-level heatmaps for forensic deepfake localization on images and video. LayerNorm fusion resolved BatchNorm instability at batch-size-1. Sub-second inference on CPU. Docker + Hugging Face Spaces deployment.</p>
+          <div class="project-btns">
+            <a href="https://huggingface.co/spaces/siddhantchandorkar/fakewatch-deepfake-ai" target="_blank" class="project-demo-btn liquid-glass">
+              <span class="live-dot"></span>
+              Live Demo
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </a>
+            <a href="https://github.com/siddhantchandorkar752-ai" target="_blank" class="project-github-btn">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- VERITAS -->
+      <div class="project-card liquid-glass observe">
+        <div class="project-video-wrap">
+          <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_151826_c7218672-6e92-402c-9e45-f1e0f454bdc4.mp4" muted autoplay loop playsinline preload="auto"></video>
+          <div class="project-video-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-tag">Agentic AI · RAG · 2024–2025</span>
+            <div class="project-arrow liquid-glass">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </div>
+          </div>
+          <h3 class="project-name">VERITAS-Ω — Hallucination Detection</h3>
+          <p class="project-desc">5-stage LLM hallucination pipeline: claim extraction → Tavily RAG real-time web search → LLaMA 3.3 70B verdict scoring (TRUE/FALSE/UNCERTAIN) → auto-correction → per-claim confidence scorecard. Under 3-second end-to-end latency. Modular architecture for testability.</p>
+          <div class="project-btns">
+            <a href="https://veritas-2-siddhantchandorkar752-ai.streamlit.app/" target="_blank" class="project-demo-btn liquid-glass">
+              <span class="live-dot"></span>
+              Live Demo
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </a>
+            <a href="https://github.com/siddhantchandorkar752-ai" target="_blank" class="project-github-btn">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SENTINEX -->
+      <div class="project-card liquid-glass observe">
+        <div class="project-video-wrap">
+          <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260402_054547_9875cfc5-155a-4229-8ec8-b7ba7125cbf8.mp4" muted autoplay loop playsinline preload="auto"></video>
+          <div class="project-video-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-tag">NLP · Clinical AI · 2024–2025</span>
+            <div class="project-arrow liquid-glass">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </div>
+          </div>
+          <h3 class="project-name">SENTINEX — Mental Health AI</h3>
+          <p class="project-desc">Multi-model NLP fusion: RoBERTa + DistilRoBERTa for emotion, sentiment, and sarcasm detection. 4-tier risk escalation (LOW → CRITICAL) with 10-message PERCLOS-inspired rolling window. Rule-based clinical marker scanner across 6 signal categories. Crisis helplines integrated. Docker + HF Spaces.</p>
+          <div class="project-btns">
+            <a href="https://huggingface.co/spaces/siddhantchandorkar/sentinex-mental-health-ai" target="_blank" class="project-demo-btn liquid-glass">
+              <span class="live-dot"></span>
+              Live Demo
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </a>
+            <a href="https://github.com/siddhantchandorkar752-ai" target="_blank" class="project-github-btn">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SENTINEL v2.0 -->
+      <div class="project-card liquid-glass observe">
+        <div class="project-video-wrap">
+          <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" muted autoplay loop playsinline preload="auto"></video>
+          <div class="project-video-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-tag">Computer Vision · Real-Time · 2024</span>
+            <div class="project-arrow liquid-glass">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </div>
+          </div>
+          <h3 class="project-name">SENTINEL v2.0 — Driver Drowsiness Detection</h3>
+          <p class="project-desc">MediaPipe 468-point FaceMesh computing EAR, MAR, PERCLOS, and head pose (solvePnP) at ~60ms/frame on CPU — no GPU required. NHTSA-standard PERCLOS over 60-second rolling window with Kalman filtering. Async 1000Hz alarm daemon. FastAPI REST + SQLite session logging + Gradio UI on HF Spaces CPU tier.</p>
+          <div class="project-btns">
+            <a href="https://huggingface.co/spaces/siddhantchandorkar/sentinel" target="_blank" class="project-demo-btn liquid-glass">
+              <span class="live-dot"></span>
+              Live Demo
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </a>
+            <a href="https://github.com/siddhantchandorkar752-ai" target="_blank" class="project-github-btn">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PulseML — full width on desktop -->
+      <div class="project-card liquid-glass observe" style="grid-column:1/-1">
+        <div style="display:grid;grid-template-columns:1fr;gap:0">
+          <div class="project-video-wrap" style="aspect-ratio:21/7;min-height:220px">
+            <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_151826_c7218672-6e92-402c-9e45-f1e0f454bdc4.mp4" muted autoplay loop playsinline preload="auto"></video>
+            <div class="project-video-overlay"></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-tag">MLOps · Monitoring · 2024</span>
+            <div class="project-arrow liquid-glass">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </div>
+          </div>
+          <h3 class="project-name">PulseML — ML Monitoring & Drift Detection Platform</h3>
+          <p class="project-desc">End-to-end MLOps platform on IEEE-CIS fraud detection dataset (590K transactions, 3.5% fraud rate). XGBoost classifier → ROC-AUC 0.9212. PSI and KS-test drift detection via Evidently AI with automated alerting when feature drift exceeds threshold or F1 degrades >5%. 7-endpoint FastAPI REST API. Streamlit + Plotly real-time KPI dashboard. Fully Dockerised with modular architecture: data loading, model training, drift monitoring, alerting, and API layers cleanly separated.</p>
+          <div class="project-btns">
+            <a href="https://pulseml-siddhantchandorkar.streamlit.app/" target="_blank" class="project-demo-btn liquid-glass">
+              <span class="live-dot"></span>
+              Live Demo
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </a>
+            <a href="https://github.com/siddhantchandorkar752-ai" target="_blank" class="project-github-btn">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ResumeIQ -->
+      <div class="project-card liquid-glass observe" style="grid-column:1/-1">
+        <div style="display:grid;grid-template-columns:1fr;gap:0">
+          <div class="project-video-wrap" style="aspect-ratio:21/7;min-height:220px">
+            <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4" muted autoplay loop playsinline preload="auto"></video>
+            <div class="project-video-overlay"></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-tag">Recruiting AI · RAG · Resume Screening · 2024</span>
+            <div class="project-arrow liquid-glass">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </div>
+          </div>
+          <h3 class="project-name">ResumeIQ — Intelligent Resume Screening Pipeline</h3>
+          <p class="project-desc">End-to-end candidate screening system that parses resumes, compares them against job requirements, retrieves role context through a vector/RAG layer, scores candidate-job fit, and exports recruiter-ready Excel + JSON reports. Built around practical HR workflows: ranking, explainable evidence, shortlisting support, and repeatable evaluation instead of manual resume scanning.</p>
+          <div class="project-btns">
+            <a href="https://github.com/siddhantchandorkar752-ai" target="_blank" class="project-demo-btn liquid-glass">
+              <span class="live-dot"></span>
+              Project Code / Case Study
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SKILLS ════════════ -->
+<section id="skills">
+  <div class="skills-inner">
+    <div class="skills-header observe">
+      <p class="skills-section-label">Technical Arsenal</p>
+      <h2 class="skills-title">Full-stack AI, <em style="font-style:italic;color:rgba(255,255,255,0.6)">top to bottom.</em></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card liquid-glass observe">
+        <div class="skill-card-icon">🧠</div>
+        <p class="skill-card-category">Foundation</p>
+        <p class="skill-card-name">ML / DL Frameworks</p>
+        <div class="skill-tags">
+          <span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Scikit-Learn</span><span class="skill-tag">XGBoost</span><span class="skill-tag">ONNX Runtime</span><span class="skill-tag">Weights & Biases</span><span class="skill-tag">MLflow</span>
+        </div>
+      </div>
+      <div class="skill-card liquid-glass observe">
+        <div class="skill-card-icon">⚡</div>
+        <p class="skill-card-category">Generative AI</p>
+        <p class="skill-card-name">LLMs & Fine-tuning</p>
+        <div class="skill-tags">
+          <span class="skill-tag">LLaMA 3.3 70B</span><span class="skill-tag">Groq API</span><span class="skill-tag">HuggingFace Transformers</span><span class="skill-tag">RoBERTa</span><span class="skill-tag">DistilBERT</span><span class="skill-tag">PEFT/LoRA</span><span class="skill-tag">Prompt Engineering</span>
+        </div>
+      </div>
+      <div class="skill-card liquid-glass observe">
+        <div class="skill-card-icon">🔗</div>
+        <p class="skill-card-category">Agentic AI</p>
+        <p class="skill-card-name">RAG & Orchestration</p>
+        <div class="skill-tags">
+          <span class="skill-tag">LangChain</span><span class="skill-tag">LangGraph</span><span class="skill-tag">FAISS</span><span class="skill-tag">ChromaDB</span><span class="skill-tag">Tavily Search API</span><span class="skill-tag">Tool-Use Agents</span><span class="skill-tag">Hallucination Detection</span>
+        </div>
+      </div>
+      <div class="skill-card liquid-glass observe">
+        <div class="skill-card-icon">👁️</div>
+        <p class="skill-card-category">Perception</p>
+        <p class="skill-card-name">Computer Vision</p>
+        <div class="skill-tags">
+          <span class="skill-tag">OpenCV</span><span class="skill-tag">MediaPipe</span><span class="skill-tag">YOLOv8</span><span class="skill-tag">EfficientNet-B4</span><span class="skill-tag">MobileNetV3</span><span class="skill-tag">GradCAM</span><span class="skill-tag">FaceMesh</span><span class="skill-tag">PERCLOS/EAR</span>
+        </div>
+      </div>
+      <div class="skill-card liquid-glass observe">
+        <div class="skill-card-icon">🚀</div>
+        <p class="skill-card-category">Deployment</p>
+        <p class="skill-card-name">MLOps & DevOps</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Docker</span><span class="skill-tag">FastAPI</span><span class="skill-tag">Uvicorn</span><span class="skill-tag">Streamlit</span><span class="skill-tag">Gradio</span><span class="skill-tag">HF Spaces</span><span class="skill-tag">Evidently AI</span><span class="skill-tag">PSI / KS-test</span>
+        </div>
+      </div>
+      <div class="skill-card liquid-glass observe">
+        <div class="skill-card-icon">🐍</div>
+        <p class="skill-card-category">Languages & Data</p>
+        <p class="skill-card-name">Code & Engineering</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">JavaScript (basic)</span><span class="skill-tag">Bash/Shell</span><span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span><span class="skill-tag">Plotly</span><span class="skill-tag">SQLite</span><span class="skill-tag">PyMuPDF</span><span class="skill-tag">EasyOCR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ METRICS DASHBOARD ════════════ -->
+<section id="metrics">
+  <div class="metrics-inner">
+    <div class="metrics-header observe">
+      <p class="skills-section-label">By the numbers</p>
+      <h2 class="skills-title">Proof, <em style="font-style:italic;color:rgba(255,255,255,0.6)">not promises.</em></h2>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card liquid-glass observe">
+        <div class="metric-num">7<span class="metric-unit">+</span></div>
+        <div class="metric-label">Live Production Apps</div>
+        <div class="metric-sub">HF Spaces + Streamlit Cloud</div>
+      </div>
+      <div class="metric-card liquid-glass observe">
+        <div class="metric-num">0.92<span class="metric-unit">12</span></div>
+        <div class="metric-label">Best ROC-AUC Score</div>
+        <div class="metric-sub">XGBoost · 590K transactions</div>
+      </div>
+      <div class="metric-card liquid-glass observe">
+        <div class="metric-num">&lt;60<span class="metric-unit">ms</span></div>
+        <div class="metric-label">Frame Inference</div>
+        <div class="metric-sub">CPU only · no GPU required</div>
+      </div>
+      <div class="metric-card liquid-glass observe">
+        <div class="metric-num">&lt;3<span class="metric-unit">s</span></div>
+        <div class="metric-label">E2E Verification</div>
+        <div class="metric-sub">VERITAS claim → verdict</div>
+      </div>
+      <div class="metric-card liquid-glass observe">
+        <div class="metric-num">5</div>
+        <div class="metric-label">AI Domains</div>
+        <div class="metric-sub">CV · NLP · GenAI · Agents · MLOps</div>
+      </div>
+      <div class="metric-card liquid-glass observe">
+        <div class="metric-num">8</div>
+        <div class="metric-label">Transformer Heads</div>
+        <div class="metric-sub">FAKEWATCH temporal encoder</div>
+      </div>
+      <div class="metric-card liquid-glass observe">
+        <div class="metric-num">7</div>
+        <div class="metric-label">FastAPI Endpoints</div>
+        <div class="metric-sub">PulseML REST monitoring API</div>
+      </div>
+      <div class="metric-card liquid-glass observe">
+        <div class="metric-num">6<span class="metric-unit">+</span></div>
+        <div class="metric-label">HF Space Envs</div>
+        <div class="metric-sub">Python compat resolved solo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ EDUCATION ════════════ -->
+<section id="education">
+  <div class="education-inner">
+    <div class="skills-header observe" style="margin-bottom:3rem;">
+      <p class="skills-section-label">Background</p>
+      <h2 class="skills-title">Education & <em style="font-style:italic;color:rgba(255,255,255,0.6)">Credentials</em></h2>
+    </div>
+    <div class="education-grid">
+      <div class="edu-card liquid-glass observe">
+        <p class="edu-tag">Education · 2023–2026</p>
+        <h3 class="edu-title">B.Sc — Statistics, Mathematics & Computer Science</h3>
+        <p class="edu-sub">D.G. Tatkare Mahavidyalaya, Mangaon<br/>Raigad, Maharashtra, India</p>
+        <span class="edu-badge">CGPA: 7.64 / 10</span>
+      </div>
+      <div class="edu-card liquid-glass observe">
+        <p class="edu-tag">Certifications</p>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-text"><strong>Data Science & Generative AI</strong> — PW Skills (Physics Wallah). ML, DL, CV, NLP, Generative AI, Agentic AI, RAG architecture, MLOps — end-to-end hands-on curriculum with production deployment projects.</span>
+          </li>
+          <li class="cert-item">
+            <span class="cert-dot"></span>
+            <span class="cert-text"><strong>Data Analytics Job Simulation</strong> — Deloitte via Forage · May 2026. Forensic technology workflows, enterprise data investigation and analytics aligned with Deloitte's internal data engineering practice.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ ACHIEVEMENTS ════════════ -->
+<section id="achievements">
+  <div class="achievements-inner">
+    <h2 class="achievements-heading observe">Key <em>Achievements</em></h2>
+    <div class="achievements-list">
+      <div class="achievement-item observe">
+        <span class="achievement-num">01</span>
+        <p class="achievement-text"><strong>7+ production AI apps deployed</strong> on Hugging Face Spaces and Streamlit Cloud with live public demos — accessible without local setup or API key configuration.</p>
+      </div>
+      <div class="achievement-item observe">
+        <span class="achievement-num">02</span>
+        <p class="achievement-text"><strong>5 AI domains shipped solo</strong> — Computer Vision, NLP, Generative AI, Agentic AI, and MLOps — covering the full modern AI engineering stack independently, with zero team support.</p>
+      </div>
+      <div class="achievement-item observe">
+        <span class="achievement-num">03</span>
+        <p class="achievement-text"><strong>Research-grade architectures implemented solo</strong>: EfficientNet-B4 + Transformer fusion with 8-head temporal encoder; multi-model NLP ensemble for clinical risk scoring aligned to published mental health guidelines.</p>
+      </div>
+      <div class="achievement-item observe">
+        <span class="achievement-num">04</span>
+        <p class="achievement-text"><strong>Complex production blockers resolved independently</strong>: Docker multi-stage builds, Git LFS binary removal, Python version compatibility across 6+ Hugging Face Space environments, LayerNorm fusion for batch-size-1 inference.</p>
+      </div>
+      <div class="achievement-item observe">
+        <span class="achievement-num">05</span>
+        <p class="achievement-text"><strong>Complete MLOps monitoring platform built solo</strong> — drift detection (PSI + KS-test), 7-endpoint REST API, automated F1/feature alerting, Plotly dashboard — typically a team-level delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT ════════════ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-pill liquid-glass">
+      <p class="contact-label">Let's build something</p>
+      <h2 class="contact-heading">Ready to <em>collaborate?</em></h2>
+      <p class="contact-tagline">Open to AI Engineer, ML Engineer, and Data Scientist roles where shipping production AI at speed matters. Mumbai / Pune / Remote.</p>
+      <div class="contact-links">
+        <a href="mailto:siddhantchandorkar752@gmail.com" class="contact-link liquid-glass">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          Email Me
+        </a>
+        <a href="https://github.com/siddhantchandorkar752-ai" target="_blank" class="contact-link liquid-glass">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/siddhant-chandorkar-752-ai" target="_blank" class="contact-link liquid-glass">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="tel:+918093700135" class="contact-link liquid-glass">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 6.75z"/></svg>
+          +91 8093700135
+        </a>
+      </div>
+      <p style="color:rgba(255,255,255,0.25);font-size:0.85rem;font-family:'Instrument Serif',serif;margin-top:8px;">Mumbai / Pune, Maharashtra, India</p>
+    </div>
+    <div class="footer-bar">
+      © 2026 Siddhant Chandorkar · AI/ML Engineer · Data Scientist · LLM & RAG Systems · All 7 systems deployed, all demos live.
+    </div>
+  </div>
+</section>
+
+<script>
+/* ── HERO VIDEO FADE ── */
+const vid = document.getElementById('hero-video');
+let fadingOut = false;
+function animateOpacity(el,from,to,dur,done){
+  const start = performance.now();
+  function step(now){
+    const progress = Math.min((now - start) / dur, 1);
+    el.style.opacity = from + (to - from) * progress;
+    if (progress < 1) requestAnimationFrame(step);
+    else if (done) done();
+  }
+  requestAnimationFrame(step);
+}
+
+if (vid) {
+  vid.addEventListener('loadeddata', () => animateOpacity(vid, 0, 0.8, 900));
+  vid.addEventListener('timeupdate', () => {
+    if (!fadingOut && vid.duration && vid.currentTime > vid.duration - 1.1) {
+      fadingOut = true;
+      animateOpacity(vid, 0.8, 0, 900, () => {
+        vid.currentTime = 0;
+        vid.play().catch(() => {});
+        animateOpacity(vid, 0, 0.8, 900, () => { fadingOut = false; });
+      });
+    }
+  });
+}
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.observe').forEach((el) => observer.observe(el));
+</script>
+</body>
+</html>
